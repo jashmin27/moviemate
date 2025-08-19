@@ -1,0 +1,292 @@
+@import "../../mixins.scss";
+
+.adminMoviesContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 40px;
+  list-style-type: none;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(6, 214, 160, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, rgba(79, 70, 229, 0.1) 0%, transparent 50%);
+    z-index: -1;
+  }
+
+  .adminShow {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b35, #06d6a0, #4f46e5);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2),
+                  0 10px 20px rgba(79, 70, 229, 0.1);
+                  
+      &::before {
+        opacity: 1;
+      }
+      
+      .imageContainer .image {
+        transform: scale(1.05);
+      }
+    }
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b35, #06d6a0, #4f46e5);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(255, 107, 53, 0.2),
+                  0 15px 30px rgba(79, 70, 229, 0.1);
+                  
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    .imageContainer {
+      height: 380px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      
+      .image {
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      &:hover .image {
+        transform: scale(1.05);
+      }
+      
+      .edit, .cancel, .delete {
+        position: absolute;
+        top: 15px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        height: 40px;
+        width: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        
+        svg { 
+          color: #ff6b35; 
+          font-size: 18px;
+          transition: all 0.3s ease;
+        }
+        
+        &:hover {
+          background: rgba(255, 107, 53, 0.1);
+          transform: scale(1.1);
+          box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+          
+          svg {
+            color: #e55a2b;
+            transform: scale(1.1);
+          }
+        }
+      }
+
+      .actionButtons {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        display: flex;
+        gap: 10px;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+      }
+
+      &:hover .actionButtons {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      .edit { 
+        svg { color: #4f46e5; }
+        &:hover {
+          background: rgba(79, 70, 229, 0.1);
+          box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3);
+          svg { color: #3730a3; }
+        }
+      }
+      
+      .delete { 
+        svg { color: #ef4444; }
+        &:hover {
+          background: rgba(239, 68, 68, 0.1);
+          box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+          svg { color: #dc2626; }
+        }
+      }
+      
+      .cancel { 
+        position: absolute;
+        left: 15px;
+        svg { color: #6b7280; }
+        &:hover {
+          background: rgba(107, 114, 128, 0.1);
+          box-shadow: 0 6px 20px rgba(107, 114, 128, 0.3);
+          svg { color: #4b5563; }
+        }
+      }
+    }
+
+    .movieInfo {
+      padding: 25px;
+      
+      .infoRow {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background: rgba(255, 255, 255, 0.08);
+          border-color: rgba(6, 214, 160, 0.2);
+        }
+        
+        .label {
+          color: #06d6a0;
+          font-size: 12px;
+          font-weight: 700;
+          margin-right: 10px;
+          flex-shrink: 0;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          font-family: 'Inter', sans-serif;
+        }
+        
+        .value {
+          color: #fff;
+          font-size: 14px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          font-weight: 600;
+          font-family: 'Inter', sans-serif;
+        }
+      }
+      
+      .title {
+        color: #fff;
+        font-weight: 700;
+        font-size: 18px;
+        margin-bottom: 20px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-family: 'Playfair Display', serif;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        letter-spacing: -0.5px;
+      }
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .adminMoviesContainer {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    padding: 30px 20px;
+    gap: 25px;
+    
+    .adminShow {
+      .imageContainer {
+        height: 320px;
+      }
+      
+      .movieInfo {
+        padding: 20px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .adminMoviesContainer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 15px;
+    
+    .adminShow {
+      .imageContainer {
+        height: 280px;
+      }
+      
+      .movieInfo {
+        padding: 18px;
+        
+        .infoRow {
+          padding: 10px 14px;
+          margin-bottom: 10px;
+          
+          .label, .value {
+            font-size: 13px;
+          }
+        }
+        
+        .title {
+          font-size: 16px;
+          margin-bottom: 16px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+.manageMoviesContainer {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: calc(100vh - 200px);
+}
+
+.pageTitle {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.pageTitle .accent {
+  color: var(--primary-color);
+  background: linear-gradient(45deg, var(--primary-color), #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pageDescription {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+
+.noMoviesMessage {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--card-background);
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+}
+
+.noMoviesMessage h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.noMoviesMessage p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .manageMoviesContainer {
+  background-color: var(--background-dark);
+}
+
+[data-theme="dark"] .noMoviesMessage {
+  background: var(--card-dark);
+  border-color: var(--border-dark);
+}

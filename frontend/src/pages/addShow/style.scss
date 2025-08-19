@@ -1,0 +1,244 @@
+@import "../../mixins.scss";
+
+.addShow {
+  padding: 80px 20px 40px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(6, 214, 160, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, rgba(79, 70, 229, 0.1) 0%, transparent 50%);
+    z-index: -1;
+  }
+
+  h1 {
+    color: #fff;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    font-size: 3.2rem;
+    margin-bottom: 30px;
+    padding-top: 30px;
+    position: relative;
+    text-align: center;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ff6b35, #06d6a0);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    &::after {
+      content: '';
+      display: block;
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff6b35, #06d6a0, #4f46e5);
+      margin: 25px auto 0;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+    }
+  }
+
+  .showDetailsForm {
+    h3 {
+      color: #fff;
+      font-size: 2rem;
+      margin-bottom: 25px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #ff6b35, #06d6a0);
+        border-radius: 2px;
+      }
+      
+      @include lg {
+        font-size: 2.2rem;
+      }
+    }
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    width: 90%;
+    max-width: 700px;
+    padding: 50px 40px;
+    border-radius: 20px;
+    min-width: 280px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2),
+                0 10px 20px rgba(255, 107, 53, 0.1);
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b35, #06d6a0, #4f46e5);
+      border-radius: 20px 20px 0 0;
+    }
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+
+    button {
+      cursor: pointer;
+      align-self: center;
+      height: 50px;
+      padding: 0 40px;
+      border: none;
+      font-size: 16px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-top: 25px;
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+      font-family: 'Inter', sans-serif;
+      
+      &:hover {
+        background: linear-gradient(135deg, #e55a2b, #e8851e);
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+      }
+      
+      &:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+    }
+
+    select {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      height: 55px;
+      padding: 0 20px;
+      border-radius: 12px;
+      color: white;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      font-weight: 600;
+      outline: none;
+      width: 100%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      
+      &:focus {
+        border: 1px solid #ff6b35;
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1),
+                    0 4px 15px rgba(255, 107, 53, 0.2);
+        background: rgba(255, 255, 255, 0.1);
+      }
+      
+      option {
+        background: #1a1a2e;
+        color: white;
+        padding: 12px;
+        font-weight: 500;
+      }
+    }
+
+    .inputContainer {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 25px;
+
+      div {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        
+        p {
+          margin: 0;
+          color: white;
+          font-size: 15px;
+          font-weight: 600;
+          font-family: 'Inter', sans-serif;
+        }
+        
+        span {
+          font-size: 22px;
+          color: #ff6b35;
+          filter: drop-shadow(0 2px 4px rgba(255, 107, 53, 0.3));
+        }
+      }
+
+      label {
+        font-size: 14px;
+        margin-bottom: 10px;
+        color: #06d6a0;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Inter', sans-serif;
+      }
+
+      input {
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+          -webkit-appearance: none;
+          appearance: none;
+          margin: 0;
+        }
+        
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        height: 55px;
+        padding: 0 20px;
+        border-radius: 12px;
+        color: white;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(10px);
+        font-weight: 600;
+        outline: none;
+        width: 100%;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 15px;
+        font-family: 'Inter', sans-serif;
+
+        &:focus {
+          border: 1px solid #ff6b35;
+          box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1),
+                      0 4px 15px rgba(255, 107, 53, 0.2);
+          background: rgba(255, 255, 255, 0.1);
+        }
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.5);
+          font-weight: 400;
+        }
+      }
+    }
+  }
+}
